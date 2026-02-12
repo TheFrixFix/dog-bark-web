@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Trigger Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Audio Trigger Monitor</h1>
+            <p>Monitor microphone input and trigger sounds based on audio levels</p>
+        </div>
+
+        <div class="content">
+            <!-- Audio Input Device -->
+            <div class="section">
+                <h2>Audio Input Device</h2>
+                <div class="control-group">
+                    <label for="micSelect">Select Microphone:</label>
+                    <select id="micSelect">
+                        <option value="">Loading devices...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sound Files -->
+            <div class="section">
+                <h2>Sound Files</h2>
+                <div class="control-group">
+                    <label for="soundFiles">Select Sound Files (WAV, MP3, OGG):</label>
+                    <input type="file" id="soundFiles" multiple accept="audio/*">
+                    <div id="fileList" class="file-list" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Trigger Settings -->
+            <div class="section">
+                <h2>Trigger Settings</h2>
+                
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span class="slider-label">High Threshold</span>
+                        <span class="slider-value" id="highThresholdValue">0.50</span>
+                    </div>
+                    <input type="range" id="highThreshold" min="0" max="100" value="50">
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span class="slider-label">Low Threshold</span>
+                        <span class="slider-value" id="lowThresholdValue">0.20</span>
+                    </div>
+                    <input type="range" id="lowThreshold" min="0" max="100" value="20">
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span class="slider-label">Sensitivity</span>
+                        <span class="slider-value" id="sensitivityValue">Normal</span>
+                    </div>
+                    <input type="range" id="sensitivity" min="1" max="50" value="10">
+                </div>
+
+                <div class="number-input-group">
+                    <div class="number-input-item">
+                        <label for="cumulativeCount">Cumulative Triggers:</label>
+                        <input type="number" id="cumulativeCount" min="2" max="20" value="3">
+                    </div>
+                    <div class="number-input-item">
+                        <label for="timeWindow">Within (seconds):</label>
+                        <input type="number" id="timeWindow" min="1" max="60" value="5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio Level Monitor -->
+            <div class="section">
+                <h2>Audio Level Monitor</h2>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <!-- Controls -->
+            <div class="button-group">
+                <button id="startBtn">Start Monitoring</button>
+                <button id="stopBtn" disabled>Stop Monitoring</button>
+            </div>
+
+            <div id="status" class="status stopped">Status: Stopped</div>
+
+            <div class="info-box">
+                <p><strong>High Threshold:</strong> Triggers immediately when sound exceeds this level (red line)</p>
+                <p><strong>Low Threshold:</strong> Triggers when multiple sounds exceed this level within the time window (orange line)</p>
+                <p><strong>Deadzone:</strong> 2-second cooldown between triggers to prevent rapid re-triggering</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
